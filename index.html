@@ -1,0 +1,166 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>如何用雙負對照校正未測量混雜？｜Example 3.5</title>
+<style>
+:root{--ink:#142f3d;--mid:#425b67;--line:#ccd7d6;--bg:#faf9f5;--teal:#00695d;--sea:#e6f3ee;--red:#a63e27;--blue:#2255a5;--serif:Georgia,"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;--sans:Arial,"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.82 var(--sans);font-variant-numeric:tabular-nums}button,input{font:inherit}button{cursor:pointer;border:1px solid #b3c5c5;border-radius:7px;background:transparent;padding:7px 12px;color:var(--ink);font-size:14px;line-height:1.5}button:hover{background:var(--sea)}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}a{color:var(--teal);text-underline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ca7529;outline-offset:4px}h1,h2,h3,p,figure{margin:0}h1,h2,h3{text-wrap:balance;line-height:1.38}h1,h2{font-family:var(--serif)}h1{font-size:clamp(36px,4.1vw,53px);letter-spacing:-.025em;margin:14px 0 17px}h2{font-size:clamp(26px,3vw,35px);margin:8px 0 14px}h3{font-size:21px}p{color:var(--mid)}strong{color:var(--ink)}i,.formula{font-family:"Cambria Math","Times New Roman",serif;font-weight:400;font-style:italic;letter-spacing:0;white-space:nowrap}i{font-size:1.12em}sub{font-size:.63em;line-height:0;vertical-align:-.28em}i sub{margin-left:.05em}b{color:var(--teal)}.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.32;margin:0 .12em}.frac>span{padding:.08em .24em}.frac>span:first-child{border-bottom:1.4px solid currentColor}.wrap{width:min(1060px,90%);margin:auto}header{border-top:5px solid var(--ink)}header .wrap,nav,.brand,.tabs,.row{display:flex;align-items:center}header .wrap{min-height:72px;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}.brand{font-size:15px;font-weight:bold;letter-spacing:.08em;gap:12px}.brand svg{width:35px}nav{gap:23px;font-size:14px}nav a{text-decoration:none;color:var(--mid)}nav a:hover{text-decoration:underline}.eyebrow,.num{color:var(--teal);font:bold 13px/1.6 var(--sans);letter-spacing:.12em}.hero{display:grid;grid-template-columns: .9fr 1.12fr;gap:5%;align-items:center;padding:48px 0 38px}.intro p{max-width:26em}.intro .small{margin-top:16px}.intro h1 span{color:var(--teal)}.dag{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;box-shadow:0 6px 20px #273c4210}.dag svg{display:block;width:100%;margin:6px auto 12px}.tabs{gap:6px;flex-wrap:wrap}.tabs button{padding:5px 11px}.dag p{font-size:14px;border-top:1px solid var(--line);padding-top:10px;min-height:62px;line-height:1.7}.dag .off{opacity:.12}.dag g{transition:opacity .2s}.small,footer{font-size:14px;line-height:1.7;color:var(--mid)}.bigEq{background:var(--ink);color:#fff;display:flex;gap:clamp(10px,2vw,32px);justify-content:center;align-items:center;padding:26px 12px;border-radius:12px}.term{text-align:center;display:grid;gap:7px;justify-items:center}.term small{font-size:14px;letter-spacing:.04em;color:#dfe9e9}.term i{font-size:32px;height:78px;display:flex;align-items:center}.term:last-child i,.term:first-child i{color:#8de7cc}.bigEq>span{font:27px Georgia;margin-top:-30px}.sheet{padding:55px 0 50px;border-bottom:1px solid var(--line)}.sheet:first-child{padding-top:0}.start{margin-top:40px}.rule{height:1px;background:var(--line)}.lead{max-width:53em}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:25px}.tbl{margin:22px 0 14px}table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}th,td{padding:11px 16px;border-bottom:1px solid var(--line)}th{background:#e9eeec;font-size:14px}td:first-child{font-size:18px;color:var(--teal)}td:nth-child(2){font-size:18px}td:last-child{color:var(--mid)}.step{display:grid;grid-template-columns:40px 1fr;gap:13px;margin-top:30px}.num{border-radius:50%;background:var(--sea);text-align:center;line-height:35px;width:35px;height:35px}.step p{margin:6px 0 10px}.math{font-size:23px;line-height:1.65;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;background:white;border:1px solid var(--line);border-radius:9px;padding:16px 10px}.math i{font-size:1em}.blue{color:var(--blue)}.red{color:var(--red)}.teal{color:var(--teal)}.mark{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}.pull{border-left:4px solid var(--teal);padding:18px 23px;background:var(--sea);margin-top:26px}.pull p{margin-top:8px}.pull .math{border:0;background:transparent;padding:9px 0}.bridge{margin-top:35px}.bridge p{margin:10px 0}.bridge .grid2{gap:12px}.bridge .math{font-size:21px}.bridge .eq5{padding:16px;background:var(--sea);color:#00544b;border:0;font-size:24px}.eq5 em{font-style:normal;font-family:var(--sans);font-size:13px}.lab{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.row{justify-content:space-between;gap:8px;flex-wrap:wrap}.lab>.row{padding:14px 22px;background:#eaf0ee}.lab .grid2{padding:24px;grid-template-columns:.95fr 1.12fr;gap:40px}.inputs label{display:block;margin-bottom:14px;font-size:15px}.inputs label:last-of-type{margin:0}.inputs i{font-size:20px}.inputs output{font:bold 17px var(--sans);color:var(--teal)}input[type=range]{display:block;accent-color:var(--teal);width:100%;margin:8px 0;height:21px}.res{border-left:1px solid var(--line);padding-left:35px}.res p{font-size:15px}.res .row{border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:7px}.res .row strong{font:normal 23px Georgia}.res .row:last-of-type,.res .row:last-of-type strong{color:var(--teal);font-weight:bold}.result{font-size:17px;margin-top:8px}.chart{display:grid;grid-template-columns:5em auto 5em;gap:10px 6px;font-size:14px;align-items:center;margin:20px 0 10px}.track{position:relative;height:12px;background:#f0f2f2}.track span{height:100%;display:block;position:absolute}.track:after{content:'';position:absolute;left:var(--zero,0%);width:1px;top:-4px;height:20px;background:#627582}.chart strong{text-align:right}.notice{background:var(--sea);padding:15px 23px;color:#14574f;font-size:15px}.warn{color:#84351e;background:#fff0df}.closing{margin-top:34px}.closing h3{margin-bottom:14px}.closing p{margin-top:8px;font-size:16px}footer{padding:26px 0 48px;overflow-wrap:anywhere}footer a{font-weight:bold}noscript{font-size:14px}.printOnly{display:none}
+@media(max-width:870px){.hero{grid-template-columns:1fr;gap:24px;padding:32px 0}.intro p{max-width:100%}.dag{max-width:580px;width:100%;margin:auto}.lab .grid2,.grid2{grid-template-columns:1fr;gap:20px}.res{padding:14px 0 0;border-left:0;border-top:1px solid var(--line)}.math,.bridge .math{font-size:clamp(17px,3.7vw,21px)}.sheet{padding:35px 0}h1 br{display:none}nav{gap:12px}.term i{font-size:27px}}
+@media(max-width:640px){body{font-size:16px}.wrap{width:91%}header .wrap{min-height:60px}.brand{font-size:13px;gap:6px}nav a{display:none}.dag{padding:12px}.tabs button{font-size:13px;padding:5px 9px}.term small{font-size:11px;letter-spacing:0}.term i{font-size:clamp(18px,5.3vw,25px);height:55px}.bigEq{padding:17px 6px;gap:1.7vw}.bigEq>span{font-size:18px;margin-top:-25px}.step{display:block}.num{float:left;margin-right:8px;width:28px;height:28px;line-height:28px}.step h3{font-size:19px}.step p{margin:12px 0}.math,.bridge .math{padding:12px 4px;gap:4px;font-size:clamp(15px,4.5vw,20px)}.pull{padding:16px}.lab .grid2,.lab>.row{padding:15px}.lab .row strong{font-size:18px}.res .row,.chart,.small{font-size:13px}.tbl table,.tbl th{font-size:13px}th,td{padding:8px 4px}td:first-child,td:nth-child(2){font-size:14px}td:nth-child(2){white-space:nowrap}h1{font-size:clamp(30px,8.4vw,39px)}h1 br{display:block}.notice{padding:14px}.eyebrow{font-size:12px}}
+@page{size:A4;margin:14mm 15mm}
+@media print{body{background:#fff;font-size:10.5pt;line-height:1.55;print-color-adjust:exact;-webkit-print-color-adjust:exact}.wrap{width:100%}header .wrap{min-height:36px}.hero{display:grid;grid-template-columns:.93fr 1.07fr;gap:3%;padding:20px 0}.dag{padding:8px;box-shadow:none}.dag .off{opacity:1}.dag p,.tabs,nav,input,.noPrint{display:none}.printOnly{display:block}.sheet{padding:0;border:0}.sheet+.sheet{break-before:page}.grid2,.lab .grid2{grid-template-columns:1fr 1fr;gap:14px}.lab .grid2{padding:16px}.res{border-top:0;border-left:1px solid var(--line);padding:0 0 0 16px}.intro .small,.small,footer{font-size:9pt}h1{font-size:24pt;margin:6px 0}h1 br{display:block}h2{font-size:18pt;margin:6px 0}h3{font-size:13pt}.start,.step,.bridge,.closing,.pull{margin-top:16px}.math,.bridge .math,.bridge .eq5{font-size:14pt;padding:7px}.bridge p,.step p{margin:5px 0}.pull{padding:8px 14px}.bigEq{padding:10px;gap:25px}.term i{font-size:20pt;height:65px}.tbl{margin:12px 0}th,td{padding:8px 10px}.tbl table,.closing p,.notice,.lab label{font-size:10pt}.inputs label{margin:0 0 22px}.res .row,.chart,.notice{font-size:9pt}.res .row strong{font-size:13pt}.closing{margin-top:20px}footer{padding:15px 0 0;border-top:1px solid var(--line);margin-top:16px}footer a:after{display:block;content:attr(href);font-weight:400}}
+.term i{display:block;line-height:78px}.term:last-child i{display:flex;line-height:1.1}
+@media(max-width:640px){.term i{line-height:55px}}
+@media print{.term i{line-height:65px}#ratio{font-size:9.6pt;line-height:1.44}#ratio h2{font-size:16pt}#ratio .step,#ratio .bridge{margin-top:10px}#ratio .math{padding:4px 0;font-size:13pt}#ratio .step p,#ratio .bridge p{margin:4px 0}#ratio .small{font-size:8.5pt}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M5 23L20 6L35 23H5" fill="none" stroke="#00695d" stroke-width="2.4"/><circle cx="5" cy="23" r="4.4" fill="#00695d"/><circle cx="35" cy="23" r="4.4" fill="#00695d"/><circle cx="20" cy="6" r="5" fill="#142f3d"/></svg>因果推論教學筆記</div>
+<nav aria-label="章節"><a href="#dag">因果圖</a><a href="#ratio">比值推導</a><a href="#bridge">橋接函數</a><a href="#lab">試算</a><button onclick="window.print()">列印講義</button></nav></div></header>
+<main class="wrap">
+<section class="sheet" id="dag">
+<div class="hero"><div class="intro"><div class="eyebrow">EXAMPLE 3.5　 /　雙負對照</div>
+<h1>如何用雙負對照<br><span>校正未測量混雜？</span></h1>
+<p>假設治療組與對照組的感染風險相差 <strong>8 個百分點</strong>，負對照結果則相差 <strong>4 個百分點</strong>。可以直接扣掉 4 嗎？</p>
+<p class="small">若疾病嚴重度 <i>U</i> 對感染風險的影響是對負對照結果的 1.5 倍，就要扣掉 6 個百分點。這個 1.5 從哪裡來？</p></div>
+<figure class="dag"><div class="tabs" id="paths" role="group" aria-label="選擇要強調的路徑">
+<button aria-pressed="true">完整因果圖</button><button aria-pressed="false">看 A–W</button><button aria-pressed="false">看 Z–Y 與 Z–W</button></div>
+<svg viewBox="0 0 530 267" role="img" aria-labelledby="dagtitle dagdesc">
+<title id="dagtitle">雙負對照的因果圖</title><desc id="dagdesc">未測量混雜因子 U 影響 Z、A、Y 和 W，治療 A 影響主要結果 Y。圖中沒有 A 到 W 或 Z 到兩種結果的直接箭頭。</desc>
+<defs>
+<marker id="rr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#a63e27"/></marker>
+<marker id="bb" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#2255a5"/></marker>
+<marker id="kk" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#00695d"/></marker>
+</defs>
+<g text-anchor="middle"><text x="265" y="23" font-size="18" fill="#425b67">未測量混雜因子</text>
+<g font-family="Georgia,serif" font-style="italic" font-size="24" stroke-width="2.6">
+<g data-path="z" fill="#a63e27"><path d="M237 73L76 171" stroke="#a63e27" marker-end="url(#rr)"/><text x="133" y="111">γ<tspan dy="6" font-size="15">ZU</tspan></text></g>
+<g data-path="a" fill="#a63e27"><path d="M250 87L207 164" stroke="#a63e27" marker-end="url(#rr)"/><text x="194" y="135">γ<tspan dy="6" font-size="15">AU</tspan></text></g>
+<g data-path="z" fill="#2255a5"><path d="M280 87L323 164" stroke="#2255a5" marker-end="url(#bb)"/><text x="339" y="135">β<tspan dy="6" font-size="15">UY</tspan></text></g>
+<g data-path="az" fill="#2255a5"><path d="M293 73L454 171" stroke="#2255a5" marker-end="url(#bb)"/><text x="401" y="111">β<tspan dy="6" font-size="15">UW</tspan></text></g>
+<g data-path="" fill="#00695d"><path d="M222 193H306" stroke="#00695d" marker-end="url(#kk)"/><text x="266" y="179">α<tspan dy="6" font-size="15">AY</tspan></text></g></g>
+<g font-family="Georgia,serif" font-size="28" font-style="italic" fill="#142f3d" stroke-width="2">
+<circle cx="265" cy="60" r="28" fill="#f6f3ee" stroke="#142f3d" stroke-dasharray="5 3"/><text x="265" y="69">U</text>
+<g data-path="z"><circle cx="48" cy="193" r="28" fill="#fff" stroke="#a63e27"/><text x="48" y="202">Z</text></g>
+<circle cx="192" cy="193" r="28" fill="#e6f3ee" stroke="#00695d"/><text x="192" y="202">A</text>
+<g data-path="z"><circle cx="338" cy="193" r="28" fill="#e6f3ee" stroke="#00695d"/><text x="338" y="202">Y</text></g>
+<circle cx="482" cy="193" r="28" fill="#fff" stroke="#2255a5"/><text x="482" y="202">W</text></g>
+<g font-size="17" fill="#142f3d"><text x="48" y="251">負對照暴露</text><text x="192" y="251">治療</text><text x="338" y="251">主要結果</text><text x="482" y="251">負對照結果</text></g></g></svg>
+<figcaption><p aria-live="polite" id="pathText">綠色箭頭表示治療效果。紅色與藍色箭頭顯示 U 同時影響暴露與結果，讓兩組的風險差混入偏差。</p></figcaption></figure></div>
+<div class="bigEq" aria-label="因果效果等於觀察到的風險差減去負對照結果的風險差乘上換算比值">
+<div class="term"><i>α<sub>AY</sub></i><small>因果效果</small></div><span>=</span>
+<div class="term"><i>θ<sub>AY</sub></i><small>觀察風險差</small></div><span>−</span>
+<div class="term"><i>θ<sub>AW</sub></i><small>負對照風險差</small></div><span>×</span>
+<div class="term"><i> <span class="frac"><span>θ<sub>ZY</sub></span><span>θ<sub>ZW</sub></span></span></i><small>換算比值</small></div>
+</div>
+<div class="start"><div class="eyebrow">01　 /　讀懂資料</div><h2>四個風險差，各自比較了誰？</h2>
+<p class="lead">假設四個變數皆為二元，所有風險差都用「第 1 組減第 0 組」。比較 <i>A</i> 時先固定 <i>Z</i>，再依整體的 <i>Z</i> 分布加權平均。比較 <i>Z</i> 時則固定 <i>A</i>，再依整體的 <i>A</i> 分布加權平均。以下用 <i>θ</i> 簡寫這些平均風險差。</p>
+<div class="tbl"><table><thead><tr><th>符號</th><th>Example 3.5 的寫法</th><th>在推導中的用途</th></tr></thead><tbody>
+<tr><td><i>θ<sub>AY</sub></i></td><td><i>E(RD<sub>AY∣Z</sub>)</i></td><td>治療組與對照組的主要結果風險差，包含治療效果與混雜偏差。</td></tr>
+<tr><td><i>θ<sub>AW</sub></i></td><td><i>E(RD<sub>AW∣Z</sub>)</i></td><td>同樣兩組在負對照結果上的風險差，反映兩組的 <i>U</i> 差異。</td></tr>
+<tr><td><i>θ<sub>ZY</sub></i></td><td><i>E(RD<sub>ZY∣A</sub>)</i></td><td>比較兩個 <i>Z</i> 組別的主要結果，作為比值的分子。</td></tr>
+<tr><td><i>θ<sub>ZW</sub></i></td><td><i>E(RD<sub>ZW∣A</sub>)</i></td><td>比較兩個 <i>Z</i> 組別的負對照結果，作為比值的分母。</td></tr>
+</tbody></table></div>
+<p class="small">讀圖時請留意，箭頭表示因果方向。下文的紅色 <i>γ</i> 表示分組後 <i>U</i> 的平均差異，不能直接把箭頭上的 <i>γ</i> 解讀成 <i>U</i> 對暴露的因果效果。原文的治療 <i>X</i> 在此記為 <i>A</i>。</p></div>
+</section>
+<section class="sheet" id="ratio">
+<div class="eyebrow">02　 /　推導換算比值</div><h2>同一個混雜因子，對兩種結果的影響可以不同</h2>
+<p>先用單一 <i>U</i> 的加成模型說明原理。假設 <i>U</i> 每增加一單位，<i>Y</i> 和 <i>W</i> 的風險分別改變 <i>β<sub>UY</sub></i> 與 <i>β<sub>UW</sub></i>。這兩個斜率不隨治療而變，且治療不會改變 <i>W</i>。</p>
+<div class="step"><span class="num">1</span><div><h3>先看治療組和對照組的差異</h3>
+<p>用 <span class="red"><i>γ<sub>AU</sub></i></span> 表示固定 <i>Z</i> 後，兩個 <i>A</i> 組別之間 <i>U</i> 的平均差異，再對 <i>Z</i> 取平均。這個差異同時出現在兩種結果上。</p>
+<div class="math"><i>θ<sub>AY</sub> = α<sub>AY</sub> + </i><span class="red"><i>γ<sub>AU</sub></i></span><span class="blue"><i>β<sub>UY</sub></i></span>　<span><i>θ<sub>AW</sub> =</i></span><span class="red"><i>γ<sub>AU</sub></i></span><span class="blue"><i>β<sub>UW</sub></i></span></div>
+<p>想扣掉的偏差是 <i>γ<sub>AU</sub> β<sub>UY</sub></i>，手上卻只有 <i>γ<sub>AU</sub> β<sub>UW</sub></i>。因此要將 <i>θ<sub>AW</sub></i> 乘以 <i>β<sub>UY</sub> / β<sub>UW</sub></i>，才能換成 <i>Y</i> 的尺度。</p></div></div>
+<div class="step"><span class="num">2</span><div><h3>固定治療，再用負對照暴露估計比值</h3>
+<p>在同一治療組內比較 <i>Z=1</i> 與 <i>Z=0</i>，治療效果抵消。若給定 <i>A,U</i> 後，<i>Z</i> 與兩種結果皆條件獨立，兩個風險差就含有相同的 <span class="red"><i>γ<sub>ZU</sub></i></span>，也就是依 <i>A</i> 加權後的 <i>U</i> 平均差異。因此 <i>θ<sub>ZY</sub> = γ<sub>ZU</sub> β<sub>UY</sub></i>，而 <i>θ<sub>ZW</sub> = γ<sub>ZU</sub> β<sub>UW</sub></i>。</p>
+<div class="math"><i><span class="frac"><span>θ<sub>ZY</sub></span><span>θ<sub>ZW</sub></span></span> =</i> <i><span class="frac"><span><span class="mark">γ<sub>ZU</sub></span> β<sub>UY</sub></span><span><span class="mark">γ<sub>ZU</sub></span> β<sub>UW</sub></span></span></i> <i>=</i> <span class="blue"><i><span class="frac"><span>β<sub>UY</sub></span><span>β<sub>UW</sub></span></span></i></span> <i>= k</i></div>
+<p>只要 <i>θ<sub>ZW</sub> ≠ 0</i>，共同的 <i>γ<sub>ZU</sub></i> 就能約掉。比值 <i>k</i> 可以從資料估計，不必分別知道兩個 <i>β</i>。</p></div></div>
+<div class="step"><span class="num">3</span><div><h3>換算偏差，再從觀察風險差扣除</h3>
+<div class="math"><i>k θ<sub>AW</sub> =</i> <i><span class="frac"><span>β<sub>UY</sub></span><span>β<sub>UW</sub></span></span></i> <i>× γ<sub>AU</sub> β<sub>UW</sub> =</i> <span class="teal"><i>γ<sub>AU</sub> β<sub>UY</sub></i></span></div>
+<p>右邊恰好是第一步中 <i>θ<sub>AY</sub></i> 的混雜部分。因此 <i>α<sub>AY</sub> = θ<sub>AY</sub> − k θ<sub>AW</sub></i>。若偏差為負，扣掉負數後，校正值會升高。</p></div></div>
+<div class="bridge" id="bridge"><div class="eyebrow">03　 /　OUTCOME CONFOUNDING BRIDGE</div>
+<h2>為什麼這個比值就是橋接函數的係數？</h2>
+<p>把前面的模型寫成條件期望值。令 <i>c<sub>Y</sub></i>、<i>c<sub>W</sub></i> 分別為兩個截距。</p>
+<div class="grid2"><div class="math"><i>E(Y ∣ A,U) = c<sub>Y</sub> + α<sub>AY</sub> A + β<sub>UY</sub> U</i></div><div class="math"><i>E(W ∣ A,U) = c<sub>W</sub> + β<sub>UW</sub> U</i></div></div>
+<p>把 <i>W</i> 放大或縮小 <i>k</i> 倍後，<i>U</i> 的係數變成 <i>k β<sub>UW</sub> = β<sub>UY</sub></i>。再調整截距、加回治療效果，就得到橋接函數。它只需在相同的 <i>A,U</i> 下重現 <i>Y</i> 的<strong>條件平均值</strong>，不需要預測每個人的 <i>U</i>。</p>
+<div class="math"><i>b(W,A) = (c<sub>Y</sub> − k c<sub>W</sub>) + α<sub>AY</sub> A + k W</i></div>
+<p>因此 <i>E[b(W,A) ∣ A,U] = E(Y ∣ A,U)</i>。利用負對照假設，對給定 <i>A,Z</i> 時的 <i>U</i> 分布取平均，便得到原文式（4）的可觀察關係 <i>E(Y ∣ A,Z) = E[b(W,A) ∣ A,Z]</i>。在同一個 <i>A</i> 內比較 <i>Z</i> 即可求出 <i>k</i>，再對治療組別做差，得到式（5）。</p>
+<div class="math eq5"><i>ACE<sub>AY</sub> = E(RD<sub>AY∣Z</sub>)</i> <span><i>−</i> <i><span class="frac"><span>E(RD<sub>ZY∣A</sub>)</span><span>E(RD<sub>ZW∣A</sub>)</span></span></i> <i>× E(RD<sub>AW∣Z</sub>)</i></span> <em>（5）</em></div>
+<p class="small">此處的 <i>k</i> 對應 Example 3.5 的 <i>γ<sub>2</sub></i>，並假設交互作用係數 <i>γ<sub>3</sub> = 0</i>。單一線性 <i>U</i> 是用來解釋比值的例子，原文的加成橋接公式不要求直接建模 <i>U</i>。</p></div>
+</section>
+<section class="sheet" id="lab"><div class="eyebrow">04　 /　數值練習</div>
+<h2>從 8 個百分點的風險差，算出 2 個百分點的效果</h2>
+<p>回到開頭的模擬例子。假設固定治療後，兩個 <i>Z</i> 組別在 <i>Y</i> 和 <i>W</i> 上分別相差 3 和 2 個百分點。換算比值為 <strong>3 ÷ 2 = 1.5</strong>，所以治療組與對照組在 <i>W</i> 上的 4 個百分點，對應到 <i>Y</i> 上的 6 個百分點。最後得到 <strong>8 − 6 = 2 個百分點</strong>。</p>
+<div class="lab"><div class="row"><strong>模擬風險差（百分點）</strong><div class="tabs" role="group" aria-label="試算情境" id="presets"><button aria-pressed="true">原始範例</button><button aria-pressed="false">比值為 1</button><button aria-pressed="false">負偏差</button><button aria-pressed="false">分母為 0</button></div></div>
+<noscript>以下保留原始範例。請啟用 JavaScript 以調整數值。</noscript>
+<div class="grid2"><div class="inputs">
+<label for="ay"><span class="row"><span><i>θ<sub>AY</sub></i>　治療與主要結果</span><output id="vay" for="ay">8.0</output></span><input type="range" id="ay" min="-10" max="10" step="0.1" value="8"></label>
+<label for="aw"><span class="row"><span><i>θ<sub>AW</sub></i>　治療與負對照結果</span><output id="vaw" for="aw">4.0</output></span><input type="range" id="aw" min="-10" max="10" step="0.1" value="4"></label>
+<label for="zy"><span class="row"><span><i>θ<sub>ZY</sub></i>　負對照暴露與主要結果</span><output id="vzy" for="zy">3.0</output></span><input type="range" id="zy" min="-10" max="10" step="0.1" value="3"></label>
+<label for="zw"><span class="row"><span><i>θ<sub>ZW</sub></i>　負對照暴露與負對照結果</span><output id="vzw" for="zw">2.0</output></span><input type="range" id="zw" min="-10" max="10" step="0.1" value="2"></label>
+<p class="small noPrint">試著只改變最後一項，觀察分母接近零時，校正值會如何變動。</p></div>
+<div class="res" aria-live="polite" aria-atomic="true">
+<div class="calc"><div class="row"><span>換算比值 <i>k</i></span><strong id="k">3 ÷ 2 = 1.5</strong></div>
+<div class="row"><span>混雜偏差</span><strong id="bias">4 × 1.5 = 6</strong></div>
+<div class="row"><span>校正效果 <i>α<sub>AY</sub></i></span><strong id="effect">8 − 6 = 2</strong></div></div>
+<div class="chart" id="bars" aria-hidden="true"><span>觀察差異</span><div class="track"><span style="background:#36546a;width:100%"></span></div><strong>8</strong>
+<span>混雜偏差</span><div class="track"><span style="background:#ba573e;width:75%"></span></div><strong>6</strong>
+<span>校正效果</span><div class="track"><span style="background:#007762;width:25%"></span></div><strong>2</strong></div>
+<p id="summary">在模型假設成立時，治療使主要結果的平均風險增加 2 個百分點。</p></div></div>
+<div id="notice" class="notice" role="status">如果直接扣掉 4 個百分點，就等於假設 U 對兩種結果的影響一樣大。這個例子會因此少扣 2 個百分點。</div></div>
+<div class="closing"><h3>使用這個公式前，先確認三件事</h3>
+<p><strong>負對照是否合理？</strong>　給定 <i>U</i> 與已測量的共變數後，<i>A</i> 應與 <i>W</i> 獨立。再給定 <i>A</i> 後，<i>Z</i> 應分別與 <i>Y</i>、<i>W</i> 獨立。這些假設需要研究背景支持，不能只靠資料中的相關性判定。</p>
+<p><strong>相同比值能否適用於兩組？</strong>　若 <i>A=0</i> 與 <i>A=1</i> 的換算比值不同，應檢視 <i>A×W</i> 交互作用。若多個未測量因子對兩種結果的相對影響不同，單一比值可能無法代表混雜偏差。</p>
+<p><strong>因果解釋需要哪些條件？</strong>　除有效的負對照與加成橋接模型外，還需要一致性、足夠的組間重疊，以及控制 <i>U</i> 和已測量共變數後的可交換性。分母要非零。此式使用風險差尺度，不可直接代入 OR 或 HR。</p></div>
+<div class="pull"><h3>重點回顧</h3><p><i>W</i> 顯示兩個治療組在負對照結果上差多少，<i>Z</i> 幫我們算出這個差異在主要結果上相當於多少。兩者相乘，才得到要從觀察風險差中扣除的偏差。</p></div>
+</section>
+<footer>教材依據　Miao et al. · <a href="https://arxiv.org/html/1808.04945v4" target="_blank" rel="noopener noreferrer">A confounding bridge approach for double negative control inference on causal effects</a>，Example 3.5，式（2）至（5）。因果圖依提問附圖重繪，數字均為教學模擬。</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+const paths=[...document.querySelectorAll('#paths button')];
+const captions=[el('pathText').textContent,'固定 Z 時，A 與 W 之間的關聯來自共同原因 U。兩組在 W 上的差異反映了混雜，仍要換算到 Y 的尺度。','固定 A 後，比較兩個 Z 組別。兩種結果共享同一個 U 的組間差異，因此相除時可以約掉這一項。'];
+paths.forEach((btn,index)=>btn.onclick=()=>{
+paths.forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+document.querySelectorAll('[data-path]').forEach(g=>g.classList.toggle('off',index!==0&&!g.dataset.path.includes(index===1?'a':'z')));
+el('pathText').textContent=captions[index];
+});
+const ids=['ay','aw','zy','zw'], presets=[[8,4,3,2],[8,4,2,2],[8,-4,3,2],[8,4,3,0]];
+const buttons=[...document.querySelectorAll('#presets button')];
+const fmt=x=>Number(x.toFixed(3)).toString().replace('-','−');
+const par=x=>x<0?'('+fmt(x)+')':fmt(x);
+const eq=(v,t)=>Number(v.toFixed(3))===v?' = ':' ≈ ';
+function recalc(){
+const values=ids.map(id=>Number(el(id).value));
+const [ay,aw,zy,zw]=values;
+buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',presets[j].every((v,t)=>v===values[t])));
+ids.forEach((id,j)=>{el('v'+id).value=values[j].toFixed(1).replace('-','−');el(id).setAttribute('aria-valuetext',values[j]+' 個百分點')});
+const notice=el('notice');
+notice.classList.remove('warn');
+el('bars').style.display=zw===0?'none':'grid';
+if(zw===0){
+el('k').textContent=fmt(zy)+' ÷ 0　無法計算';
+el('bias').textContent=el('effect').textContent='無法識別';
+el('summary').textContent='分母為零，無法從這個比值推算校正效果。';
+notice.textContent='此時 Z 與 W 的平均條件風險差為零。即使分子也為零，仍無法由 0 ÷ 0 求出換算比值。';
+notice.classList.add('warn');return;
+}
+const k=zy/zw,b=aw*k,a=ay-b;
+el('k').textContent=fmt(zy)+' ÷ '+par(zw)+eq(k)+fmt(k);
+el('bias').textContent=fmt(aw)+' × '+par(k)+(Number(k.toFixed(3))!==k?' ≈ ':eq(b))+fmt(b);
+el('effect').textContent=fmt(ay)+' − '+par(b)+(Number(b.toFixed(3))!==b?' ≈ ':eq(a))+fmt(a);
+const vals=[ay,b,a],lo=Math.min(0,...vals),hi=Math.max(0,...vals),width=hi-lo||1;
+el('bars').style.setProperty('--zero',(-lo/width*100)+'%');
+document.querySelectorAll('.track').forEach((track,j)=>{
+const v=vals[j],s=track.firstElementChild;
+s.style.left=((Math.min(0,v)-lo)/width*100)+'%';s.style.width=(Math.abs(v)/width*100)+'%';track.nextElementSibling.textContent=fmt(v);
+});
+const invalid=Math.abs(a)>100+1e-8;
+el('summary').textContent=invalid?'校正值超出風險差可能的範圍，請重新檢查輸入及模型。':Math.abs(a)<1e-9?'在模型假設成立時，平均因果風險差為零。':'在模型假設成立時，治療使主要結果的平均風險'+(a>0?'增加':'降低')+fmt(Math.abs(a))+' 個百分點。';
+if(invalid||Math.abs(zw)<1){notice.classList.add('warn');notice.textContent=(invalid?'風險差只能介於 −100 與 100 個百分點之間。':'')+(Math.abs(zw)<1?'分母接近零時，輕微變動就可能大幅改變比值。這裡的提醒僅作示範，沒有通用的強弱分界。':'這組輸入與假設可能不相容。');}
+else if(buttons[0].getAttribute('aria-pressed')==='true')notice.textContent='如果直接扣掉 4 個百分點，就等於假設 U 對兩種結果的影響一樣大。這個例子會因此少扣 2 個百分點。';
+else if(k===1)notice.textContent='比值為 1，兩種結果的換算尺度相同，可以直接扣掉 A 與 W 的風險差。';
+else if(b<0)notice.textContent='混雜偏差為負。從觀察值扣掉負數，校正後的風險差就比原來更高。';
+else if(b===0)notice.textContent='這組數值算出的偏差為零。單憑這項結果，不能證明研究完全沒有未測量混雜。';
+else notice.textContent='觀察風險差等於校正效果加上混雜偏差。圖中細直線標示零點，三列使用相同刻度。計算使用未四捨五入的比值。';
+}
+ids.forEach(id=>el(id).addEventListener('input',recalc));
+buttons.forEach((btn,j)=>btn.onclick=()=>{ids.forEach((id,t)=>el(id).value=presets[j][t]);recalc()});
+recalc();
+</script></body></html>
